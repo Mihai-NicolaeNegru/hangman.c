@@ -1,12 +1,10 @@
 #include <stdio.h>
 
 int main(){
-    const char secret = "X";
+    const char secret[] = "BULL";
     char guess;
 
     printf("Schreiben Sie eine Buchstabe:" );
-    scanf("%c", &guess);
-
     if (scanf("%c" ,&guess) != 1){
         prinf("Ungültige Eingabe \n");
         return 1;
