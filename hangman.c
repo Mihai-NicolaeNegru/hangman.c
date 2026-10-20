@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 int main(){
-    const char secret[] = "BULL";
+    const char secret[] = "PEROXIDEEEE";
     char guess;
 
     printf("Schreiben Sie eine Buchstabe:" );
@@ -10,12 +10,12 @@ int main(){
         return 1;
     }
 
-    if (guess == secret){
-        printf("Richtig %c", secret);
-
-    }
-    else {
-        printf("Fehler");
+    int hits = 0;
+    for(int i = 0; i < sizeof(secret); i++){
+        printf("HAloo\n");
+        if ((secret[i]) == guess) {
+            hits++;
+        }
     }
 
     return 0;
