@@ -6,7 +6,7 @@ int main(){
 
     printf("Schreiben Sie eine Buchstabe:" );
     if (scanf("%c" ,&guess) != 1){
-        prinf("Ungültige Eingabe \n");
+        printf("Ungültige Eingabe \n");
         return 1;
     }
 
