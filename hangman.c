@@ -1,14 +1,22 @@
 #include <stdio.h>
 
-int main(){
+int countHits(const char secret[], const char guess) {
+    int hits = 0;
+        for(int i = 0; i < sizeof(secret); i++){
+        if ((secret[i] == guess) ) {
+            hits++;
+        }
+    }
+    return hits;
+}
+
+int main() {
     const char secret[] = "PEROXIDEEEE";
     const int len = sizeof(secret) - 1;
     char guessed[len];
-    int hits = 0;
-    char guess;
+    const char guess;
 
-
-    for(int i = 0, i < len, i++){
+    for (int i = 0; i < len; i++) {
         guessed[i] = "_";
     }
 
@@ -18,18 +26,12 @@ int main(){
         return 1;
     }
 
-    for(int i = 0; i < sizeof(secret); i++){
-        if (guess == (secret[i]) ) {
-            hits++;
-            guessed[i] = guess;
-        }
+    for (int i = 0; i < len; i++){
+        printf("%c ", guessed[i]);
     }
 
-    for (int i = 0, i < len; i++){
-        printf("%c ", guessed[i])
-    }
-
-    printf("Anzahl Treffer : %d\n", hits);
+    int stuckhits = countHits(secret, guess);
+    printf("Anzahl Treffer : %d\n", stuckhits);
     return 0;
 
 }
