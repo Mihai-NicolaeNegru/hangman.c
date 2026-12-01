@@ -45,8 +45,8 @@ char normalize(char c) {
 int reveal(struct HangmanWord *hw, char c) {
     if (strlen(hw->secret) == 0 || strlen(hw->secret) != strlen(hw->guessed))
         return -1;
-    int hits = 0
-    for (int i = 0; hw->secret[i] != '\0'; i++,) {
+    int hits = 0;
+    for (int i = 0; hw->secret[i] != '\0'; i++) {
         if (hw->secret[i] == c) {
             hw->guessed[i] = c; // man nutz -> wenn es ein pointer ist
             hits++;
@@ -67,7 +67,7 @@ char* init(int sz, char c) {
 char ask() {
     char x;
     printf("Schreiben sie eine Buchstabe:");
-    scanf("%c", &x);
+    scanf(" %c", &x);
     return x;
 }
 
