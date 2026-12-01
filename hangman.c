@@ -73,7 +73,7 @@ int main() {
     //check(wort1, wort2, 'X');
     //dump(wort2);
 
-    //free(wort2);
+    free(hw.guessed);
 
     return 0;
 }
