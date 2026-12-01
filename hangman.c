@@ -62,8 +62,8 @@ int main() {
     char *wort2 = init(strlen(wort1), '?');
 
     struct HangmanWord hw = {
-        .secret = "REDBULL4EVER";
-        .guessed = init(strlen(hw.secret), '?');
+        .secret = "REDBULL4EVER",
+        .guessed = init(strlen(hw.secret), '?')
     };
 
     dump(hw.guessed);
