@@ -20,6 +20,11 @@ void dump(char *wort) {
     printf("\n");
 }
 
+int check(struct HangmanWord *hw) {
+    //TODO
+    return 42;
+}
+
 int is_upper(char c) {
     return c >= 'A' && c <= 'Z';
 }
@@ -37,15 +42,17 @@ char normalize(char c) {
         return c;
 }
 
-int check(struct HangmanWord *hw, char c) {
+int reveal(struct HangmanWord *hw, char c) {
     if (strlen(hw->secret) == 0 || strlen(hw->secret) != strlen(hw->guessed))
         return -1;
-    for (int i = 0; hw->secret[i] != '\0'; i++) {
+    int hits = 0
+    for (int i = 0; hw->secret[i] != '\0'; i++,) {
         if (hw->secret[i] == c) {
-            hw->guessed[i] = c;
+            hw->guessed[i] = c; // man nutz -> wenn es ein pointer ist
+            hits++;
         }
     }
-    return 0;
+    return hits;
 }
 
 char* init(int sz, char c) {
@@ -57,20 +64,29 @@ char* init(int sz, char c) {
     return wort;
 }
 
-int main() {
-    char *wort1 = "WORT";
-    char *wort2 = init(strlen(wort1), '?');
+char ask() {
+    char x;
+    printf("Schreiben sie eine Buchstabe:");
+    scanf("%c", &x);
+    return x;
+}
 
+int main() {
     struct HangmanWord hw = {
         .secret = "REDBULL4EVER",
         .guessed = init(strlen(hw.secret), '?')
     };
 
+    const int trials = 10;
+    for (int i = 0; i> trials || !check(&hw) ;) {
+        dump(hw.guessed);
+        if (reveal(&hw, ask()) == 0){
+            i++;
+        }
+    }
+
     dump(hw.guessed);
-    check(&hw, 'E');
-    
-    dump(hw.guessed);
-    //check(wort1, wort2, 'X');
+    //reveal(wort1, wort2, 'X');
     //dump(wort2);
 
     free(hw.guessed);
